@@ -82,6 +82,13 @@
 <h3>소셜 로그인 + 공유</h3>
 <p>Google, Apple, Facebook 소셜 로그인 및 녹화 영상 SNS 공유</p>
 
+<h3>핵심 프로세스</h3>
+<p>설계 문서에는 아래 2가지 핵심 프로세스의 전체 흐름이 상세히 문서화되어 있습니다.</p>
+<ul>
+  <li><strong>카메라 오버레이 녹화</strong> — 앱 실행 → 콘텐츠 선택 → 카메라 배경 위 투명 동영상 오버레이 재생 → 속도 조절/위치 드래그 → 녹화 → 워터마크 합성 → 저장 → SNS 공유까지의 전체 흐름</li>
+  <li><strong>딥링크 진입</strong> — 외부 QR/URL 클릭 → Landing 서버 (OG 메타태그 + 앱 리다이렉트) → OS 딥링크 라우팅 (iOS Universal Links / Android App Links) → 앱 내 특정 콘텐츠 화면 직접 진입 → 촬영 선택 시 카메라 화면 복귀까지의 크로스 컴포넌트 흐름</li>
+</ul>
+
 <h3>Use Case 다이어그램</h3>
 <div class="mermaid-wrap"><div class="mermaid">
 graph TD
