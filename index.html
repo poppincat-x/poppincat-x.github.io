@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoppinCat X — 소스코드 판매 소개서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({theme:'default'});</script>
+<style>
+  :root { --pico-primary: #EF7200; --pico-font-family: "Noto Sans KR", sans-serif; }
+  body { max-width: 960px; margin: 0 auto; padding: 24px; font-family: "Noto Sans KR", sans-serif; }
+  h1, h2, h3 { color: #EF7200 !important; }
+  a { color: #EF7200; }
+  a:hover { color: #c45f00; }
+  [data-theme=light] { --pico-primary: #EF7200; --pico-primary-hover: #c45f00; }
+  .section-number { color: var(--pico-primary); font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 0; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; }
+  .card .icon { font-size: 26px; margin-bottom: 6px; }
+  .card .title { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 4px; }
+  .card .desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .highlight { color: var(--pico-primary); font-weight: 600; }
+  .sample-box { background: #f4f4f4; border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 12px 0; font-family: monospace; font-size: 12px; color: #333; overflow-x: auto; white-space: pre; }
+  .track-record { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .track-item { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 16px; flex: 1; min-width: 200px; }
+  .track-item .label { font-size: 11px; color: var(--pico-primary); font-weight: 600; }
+  .track-item .value { font-size: 13px; color: #333; margin-top: 4px; }
+  .cta { text-align: center; margin: 48px 0; padding: 32px; background: #fff8f0; border: 2px solid var(--pico-primary); border-radius: 16px; }
+  .cta h2 { border: none; margin-top: 0; }
+  .mermaid-wrap { background: #fafafa; border-radius: 12px; padding: 16px; margin: 16px 0; border: 1px solid #e0e0e0; }
+  h2 { color: var(--pico-primary); }
+</style>
+</head>
+<body>
+<main>
+
+<hgroup style="text-align:center; margin-bottom:48px;">
+  <h1 style="color:var(--pico-primary);">PoppinCat X</h1>
+  <p>AR 카메라 오버레이 앱 — 소스코드 + 설계도 패키지</p>
+</hgroup>
+
+<!-- 1. 서비스 개요 -->
+<div class="section-number">01</div>
+<h2>서비스 개요</h2>
+<p>PoppinCat X는 <span class="highlight">스마트폰 카메라 위에 투명 배경 동영상을 오버레이</span>하여 녹화하고 SNS에 공유하는 모바일 앱입니다.</p>
+<p>KPOP 댄스 핫클립을 따라 춤추고 바로 SNS에 게시할 수 있도록 개발되었으며, <span class="highlight">iPad / Android 대형 화면 기기</span>에서 거치대에 세워두고 사용하는 것을 기본 시나리오로 설계했습니다.</p>
+<p>4개 컴포넌트(모바일 앱, 관리자 웹, 백엔드 API, 랜딩 페이지)로 구성된 완전한 서비스 소스코드와 16개 설계 문서를 함께 제공합니다.</p>
+
+<div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:24px 0;">
+  <figure style="margin:0; text-align:center; flex:1; min-width:280px;">
+    <img src="images/usage-photo.png" alt="PoppinCat X 사용 모습" style="width:100%; border-radius:12px; border:1px solid #ddd;">
+    <figcaption style="font-size:12px; color:#888; margin-top:6px;">실제 사용 모습<br><span style="font-size:10px; color:#aaa;">* 버전에 따라 일부 변경 가능</span></figcaption>
+  </figure>
+  <figure style="margin:0; text-align:center; flex:1; min-width:280px;">
+    <img src="images/device-stand.png" alt="거치대 포함 사진" style="width:100%; border-radius:12px; border:1px solid #ddd;">
+    <figcaption style="font-size:12px; color:#888; margin-top:6px;">iPad / 대형 화면 거치대 시나리오<br><span style="font-size:10px; color:#aaa;">* 버전에 따라 일부 변경 가능</span></figcaption>
+  </figure>
+</div>
+
+<div class="card-grid">
+  <div class="card"><div class="icon">📱</div><div class="title">모바일 앱 (iOS + Android)</div><div class="desc">카메라 오버레이 녹화, 콘텐츠 탐색, 속도 조절, 공유</div></div>
+  <div class="card"><div class="icon">🖥️</div><div class="title">관리자 대시보드</div><div class="desc">콘텐츠 등록/관리, 사용자 분석, 딥링크 티켓</div></div>
+  <div class="card"><div class="icon">⚙️</div><div class="title">백엔드 API</div><div class="desc">인증, 데이터 관리, 파일 저장, 이메일</div></div>
+  <div class="card"><div class="icon">🌐</div><div class="title">랜딩 페이지</div><div class="desc">서비스 소개, QR/딥링크 → 앱 리다이렉트</div></div>
+</div>
+
+<!-- 2. 핵심 기능 -->
+<div class="section-number">02</div>
+<h2>핵심 기능</h2>
+<h3>카메라 오버레이 녹화</h3>
+<p>카메라 뷰 배경 위에 투명 배경 동영상(댄스 영상)을 실시간 오버레이하여 재생하면서 녹화합니다. 녹화 완료 후 워터마크를 자동 합성하고 로컬에 저장합니다.</p>
+<h3>콘텐츠 관리 (서버 동적)</h3>
+<p>관리자가 등록한 카테고리와 동영상/사진이 앱 메뉴에 실시간 반영됩니다.</p>
+<h3>딥링크 (QR/URL → 앱)</h3>
+<p>외부에서 QR코드 스캔 또는 URL 클릭 시 앱의 특정 콘텐츠 화면으로 직접 진입합니다.</p>
+<h3>재생 속도 조절 + 위치 드래그</h3>
+<p>오버레이 동영상의 재생 속도를 1x/2x/3x로 조절하고, 드래그로 화면 내 위치를 이동할 수 있습니다.</p>
+<h3>다국어 지원 (13개 언어)</h3>
+<p>영어, 한국어, 일본어, 중국어, 스페인어, 프랑스어, 아랍어, 포르투갈어, 베트남어, 태국어, 우르두어, 인도네시아어, 필리핀어</p>
+<h3>소셜 로그인 + 공유</h3>
+<p>Google, Apple, Facebook 소셜 로그인 및 녹화 영상 SNS 공유</p>
+
+<h3>Use Case 다이어그램</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    User(("👤 일반 사용자")) ~~~ Admin(("🔧 관리자")) ~~~ External(("🌐 외부 사용자"))
+    User --> UC1["🎵 콘텐츠 탐색/선택"]
+    User --> UC2["📹 카메라 오버레이 녹화"]
+    User --> UC3["📤 저장 → SNS 공유"]
+    User --> UC4["👤 프로필/소셜 연동"]
+    User --> UC5["📚 내 라이브러리"]
+    Admin --> UC6["📝 콘텐츠 등록/관리"]
+    Admin --> UC7["👥 사용자 차단/삭제"]
+    Admin --> UC8["📊 대시보드 통계"]
+    Admin --> UC9["🎫 딥링크 티켓"]
+    External --> UC10["🔗 QR/URL → 앱 진입"]
+    style User fill:#EF7200,color:#fff
+    style Admin fill:#4CAF50,color:#fff
+    style External fill:#00BCD4,color:#fff
+</div></div>
+
+<!-- 3. 메인 화면 상세 -->
+<div class="section-number">03</div>
+<h2>메인 화면 상세</h2>
+<p>앱의 첫 화면은 카메라 뷰가 메인 허브 역할을 합니다.</p>
+
+<figure style="text-align:center; margin:24px 0;">
+  <img src="images/app-admin-screens.png" alt="앱 카메라 메뉴 어드민 화면" style="width:100%; max-width:800px; border-radius:12px; border:1px solid #ddd;">
+  <figcaption style="font-size:12px; color:#888; margin-top:6px;">실제 앱 카메라 화면 · 콘텐츠 메뉴 · 관리자 대시보드 캡처<br><span style="font-size:10px; color:#aaa;">* 버전에 따라 일부 변경 가능</span></figcaption>
+</figure>
+
+<div style="display:flex; justify-content:center; margin:24px 0;">
+  <div style="width:280px; height:600px; border:3px solid #ccc; border-radius:24px; overflow:hidden; position:relative; background:#000; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#2c3e50,#1a252f,#34495e);display:flex;align-items:center;justify-content:center;">
+      <span style="color:rgba(255,255,255,0.15);font-size:11px;letter-spacing:2px;">CAMERA PREVIEW</span>
+    </div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;height:90%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:30;">
+      <img src="views/demo_overlay_animated.png" alt="dancer overlay" style="width:100%;height:100%;object-fit:contain;" />
+    </div>
+    <div style="position:absolute;top:24px;left:0;right:0;height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;z-index:50;">
+      <div style="display:flex;gap:4px;">
+        <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">☰</div>
+        <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">🎵</div>
+      </div>
+      <span style="color:#fff;font-size:11px;font-weight:600;">00:00</span>
+      <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">🔄</div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);padding:8px 0 16px;z-index:50;">
+      <div style="display:flex;gap:5px;padding:0 10px;margin-bottom:10px;">
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:#EF7200;font-weight:600;">All</span>
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:rgba(255,255,255,0.15);">Cover Dance</span>
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:rgba(255,255,255,0.15);">K-Pop</span>
+      </div>
+      <div style="display:flex;justify-content:space-evenly;align-items:center;padding:0 16px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(255,255,255,0.6);font-size:9px;">
+          <div style="width:22px;height:22px;border:1.5px solid rgba(255,255,255,0.5);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;">📁</div>
+          <span>Album</span>
+        </div>
+        <div style="width:50px;height:50px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <div style="width:40px;height:40px;background:#EF4444;border-radius:50%;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(255,255,255,0.6);font-size:9px;">
+          <div style="width:22px;height:22px;border:1.5px solid rgba(255,255,255,0.5);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;">1x</div>
+          <span>Speed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p style="text-align:center;color:#999;font-size:11px;margin-bottom:20px;">목업 이미지 — 실제 앱 데모 영상에서 추출한 투명 오버레이 애니메이션<br><span style="font-size:10px; color:#aaa;">* 버전에 따라 일부 변경 가능</span></p>
+
+<h3>UI 요소별 상세</h3>
+<div class="card-grid">
+  <div class="card"><div class="icon">☰</div><div class="title">사이드 메뉴</div><div class="desc">내 라이브러리, 언어 선택(13개), 설정, 고객지원, 이용약관, 계정 삭제</div></div>
+  <div class="card"><div class="icon">🎵</div><div class="title">콘텐츠 라이브러리</div><div class="desc">서버 동영상/사진 목록 바텀시트. 선택 시 카메라 오버레이 재생</div></div>
+  <div class="card"><div class="icon">🔄</div><div class="title">카메라 전환</div><div class="desc">전면 ↔ 후면 카메라 전환</div></div>
+  <div class="card"><div class="icon">🏷️</div><div class="title">카테고리 탭 (동적)</div><div class="desc">서버에서 활성 카테고리 로드. 관리자 등록 즉시 반영</div></div>
+  <div class="card"><div class="icon">📁</div><div class="title">앨범</div><div class="desc">녹화 동영상/사진 관리, 재생, 공유, 삭제, 인쇄</div></div>
+  <div class="card"><div class="icon">🔴</div><div class="title">녹화 버튼</div><div class="desc">3초 카운트다운 → 녹화 → 워터마크 합성 → 저장</div></div>
+  <div class="card"><div class="icon">⚡</div><div class="title">속도 조절</div><div class="desc">1x → 2x → 3x 순환 전환 (동영상 모드)</div></div>
+  <div class="card"><div class="icon">👤</div><div class="title">투명 오버레이</div><div class="desc">투명 배경 동영상 오버레이. 드래그 이동. iOS/Android 네이티브 렌더링</div></div>
+</div>
+
+<h3>화면 네비게이션 구조</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    Splash["🎬 스플래시"] -->|시작| Camera
+    Camera["📱 카메라 뷰<br/>(메인 허브)"]
+    Camera -->|하단 바| Home["🏠 홈"]
+    Camera -->|하단 바| Profile["👤 프로필"]
+    Home --> VideoDetail["🎥 동영상 상세"]
+    Home --> PhotoDetail["📷 사진 상세"]
+    VideoDetail -->|촬영| Camera
+    PhotoDetail -->|촬영| Camera
+    Profile --> EditProfile["✏️ 프로필 편집"]
+    Profile --> VideoPlayer["▶️ 녹화 재생"]
+    Profile --> MyPhotos["🖼️ 사진 보기"]
+    Camera -->|메뉴| Library["📚 라이브러리"]
+    Camera -->|메뉴| Language["🌐 언어 선택"]
+    Camera -->|메뉴| Settings["⚙️ 설정"]
+    Settings --> Support["💬 고객지원"]
+    Settings --> Terms["📄 이용약관"]
+    Camera -->|바텀시트| VideoSheet["🎵 동영상 선택"]
+    Camera -->|바텀시트| PhotoSheet["📸 사진 선택"]
+    VideoSheet --> VideoDetail
+    PhotoSheet --> PhotoDetail
+    DeepLink["🔗 딥링크"] --> VideoDetail
+    DeepLink --> PhotoDetail
+    style Camera fill:#EF7200,color:#fff
+    style DeepLink fill:#00BCD4,color:#fff
+</div></div>
+<p><small>모바일 앱 21개 화면 · 관리자 웹 27개 화면 · 랜딩 3개 페이지 = 총 51개 화면</small></p>
+
+<!-- 4. 기술 스택 -->
+<div class="section-number">04</div>
+<h2>기술 스택</h2>
+<table>
+  <thead><tr><th>컴포넌트</th><th>기술</th><th>주요 라이브러리</th></tr></thead>
+  <tbody>
+  <tr><td><strong>모바일 앱</strong></td><td>Flutter 3, Dart 3</td><td>flutter_bloc, Dio, camera, uni_links, Firebase, in_app_purchase, 커스텀 네이티브 플러그인</td></tr>
+  <tr><td><strong>관리자 웹</strong></td><td>React 17, TypeScript</td><td>Redux Toolkit, Ant Design, Axios, Highcharts, TinyMCE</td></tr>
+  <tr><td><strong>백엔드 API</strong></td><td>NestJS 8, TypeScript</td><td>MongoDB (Mongoose), Passport (JWT/OAuth), Azure Blob, Swagger</td></tr>
+  <tr><td><strong>랜딩 페이지</strong></td><td>Next.js 12, React 18</td><td>Tailwind CSS, Bootstrap, SSR 딥링크</td></tr>
+  </tbody>
+</table>
+<h3>네이티브 플러그인 (핵심 기술)</h3>
+<p>투명 배경 동영상 재생을 위한 커스텀 네이티브 플러그인 포함. Android(PlatformView)와 iOS(UiKitView + Tencent QGVAPlayer) 모두 지원.</p>
+
+<!-- 5. 시스템 아키텍처 -->
+<div class="section-number">05</div>
+<h2>시스템 아키텍처</h2>
+
+<h3>전체 컴포넌트 관계도</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    subgraph Client["클라이언트"]
+        Mobile["📱 모바일 앱<br/>Flutter"]
+        AdminWeb["🖥️ 관리자 웹<br/>React"]
+        LandingPage["🌐 랜딩 페이지<br/>Next.js"]
+    end
+    subgraph Server["서버"]
+        Backend["⚙️ 백엔드 API<br/>NestJS"]
+    end
+    subgraph Infra["저장소 / 외부 서비스"]
+        MongoDB[("🗄️ MongoDB Atlas")]
+        AzureBlob[("☁️ Azure Blob")]
+        Email["📧 AWS SES / Mailjet"]
+        FB["🔥 Firebase"]
+    end
+    Mobile -->|"26개 API"| Backend
+    AdminWeb -->|"57개 API"| Backend
+    LandingPage -->|"SSR 2개"| Backend
+    Backend --> MongoDB
+    Backend --> AzureBlob
+    Backend --> Email
+    Mobile --> FB
+    style Backend fill:#EF7200,color:#fff
+    style Mobile fill:#2196F3,color:#fff
+    style AdminWeb fill:#4CAF50,color:#fff
+    style LandingPage fill:#00BCD4,color:#fff
+</div></div>
+
+<h3>배포 구성</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph LR
+    subgraph Devices["사용자 디바이스"]
+        Phone["📱 iOS / Android"]
+        Desktop["🖥️ 브라우저"]
+    end
+    subgraph Cloud["클라우드"]
+        DockerBE["🐳 Backend<br/>Docker · Node 18"]
+        DockerADM["🐳 Admin<br/>Docker · Nginx"]
+        AzureSWA["☁️ Landing<br/>Azure Static Web Apps"]
+        Blob["💾 Azure Blob<br/>동영상/이미지"]
+        Mongo["🗄️ MongoDB Atlas"]
+    end
+    subgraph Store["앱 스토어"]
+        AppStore["🍎 App Store"]
+        PlayStore["🤖 Play Store"]
+    end
+    Phone -->|HTTPS| DockerBE
+    Phone --> Blob
+    Desktop --> DockerADM
+    Desktop --> AzureSWA
+    DockerBE --> Mongo
+    DockerBE --> Blob
+    Phone -.->|배포| AppStore
+    Phone -.->|배포| PlayStore
+</div></div>
+<p>Docker 기반 배포, Azure Static Web Apps (랜딩), iOS/Android 스토어 배포를 지원합니다.</p>
+
+<!-- 6. 포함 산출물 -->
+<div class="section-number">06</div>
+<h2>포함 산출물</h2>
+<h3>소스코드 (4개 Private Repository)</h3>
+<table>
+  <thead><tr><th>Repository</th><th>설명</th></tr></thead>
+  <tbody>
+  <tr><td>poppincat-x-backend</td><td>NestJS 백엔드 API (68개 엔드포인트)</td></tr>
+  <tr><td>poppincat-x-admin-panel</td><td>React 관리자 대시보드 (27개 화면)</td></tr>
+  <tr><td>poppincat-x-mobile</td><td>Flutter 모바일 앱 (21개 화면, iOS + Android)</td></tr>
+  <tr><td>poppincat-x-landing</td><td>Next.js 랜딩 페이지 (딥링크 중계)</td></tr>
+  </tbody>
+</table>
+<h3>설계 문서 (16개)</h3>
+<table>
+  <thead><tr><th>분류</th><th>문서</th></tr></thead>
+  <tbody>
+  <tr><td>코드 구조 분석</td><td>4개 컴포넌트별 기술 스택, 파일 트리, 모듈 의존성</td></tr>
+  <tr><td>화면 + Navigation</td><td>모바일 21개, 관리자 27개 화면, Mermaid Navigation Tree</td></tr>
+  <tr><td>API / DB</td><td>68개 API 엔드포인트, 9개 MongoDB 스키마 + ERD</td></tr>
+  <tr><td>비즈니스 로직</td><td>34개 클래스 ~230개 메서드 호출 관계, 딥링크 E2E, 동적 메뉴</td></tr>
+  <tr><td>보안 / 품질 / 인프라</td><td>보안 분석, 품질 분석, 배포 아키텍처</td></tr>
+  <tr><td>아키텍처 뷰</td><td>4+1 아키텍처 뷰 (Use Case, Logical, Process, Development, Physical)</td></tr>
+  </tbody>
+</table>
+
+<!-- 7. 설계도 미리보기 -->
+<div class="section-number">07</div>
+<h2>설계도 미리보기 (샘플)</h2>
+
+<figure style="text-align:center; margin:24px 0;">
+  <img src="images/blueprint.png" alt="설계도 예시" style="width:100%; max-width:800px; border-radius:12px; border:1px solid #ddd;">
+  <figcaption style="font-size:12px; color:#888; margin-top:6px;">설계 문서 구성 예시 — 코드 구조, API, DB 스키마, 아키텍처 뷰<br><span style="font-size:10px; color:#aaa;">* 버전에 따라 일부 변경 가능</span></figcaption>
+</figure>
+
+<!-- 8. 인수인계 용이성 -->
+<div class="section-number">08</div>
+<h2>인수인계 용이성</h2>
+<p>구매 후 즉시 개발을 시작할 수 있도록 준비되어 있습니다.</p>
+<div class="card-grid">
+  <div class="card"><div class="icon">📖</div><div class="title">README (4개)</div><div class="desc">설치, 실행, 빌드, Docker, 환경변수 가이드</div></div>
+  <div class="card"><div class="icon">🔧</div><div class="title">.env.example</div><div class="desc">환경변수 목록과 설명 (복사 후 값만 입력)</div></div>
+  <div class="card"><div class="icon">🌐</div><div class="title">도메인 변경 가이드</div><div class="desc">자체 도메인 적용 시 수정할 파일 목록</div></div>
+  <div class="card"><div class="icon">📐</div><div class="title">설계 문서 16개</div><div class="desc">코드 구조, API, DB, 화면, 보안, 아키텍처</div></div>
+</div>
+
+<!-- 9. 확장 가능성 -->
+<div class="section-number">09</div>
+<h2>확장 가능성</h2>
+<p>"거울을 보면서 동작을 따라하는" 방식이 있는 모든 분야에 응용 가능합니다.</p>
+<div class="card-grid">
+  <div class="card"><div class="icon">💃</div><div class="title">KPOP 댄스</div><div class="desc">현재 서비스. 핫클립 따라 춤추고 SNS 게시</div></div>
+  <div class="card"><div class="icon">⛳</div><div class="title">골프/스포츠 폼 교정</div><div class="desc">프로 동작 오버레이로 자세 비교 훈련</div></div>
+  <div class="card"><div class="icon">🎤</div><div class="title">발표 연습</div><div class="desc">제스처/자세 교정, 프레젠테이션 리허설</div></div>
+  <div class="card"><div class="icon">🏋️</div><div class="title">피트니스/요가</div><div class="desc">트레이너 동작 오버레이로 자율 운동</div></div>
+  <div class="card"><div class="icon">🏥</div><div class="title">물리치료/재활</div><div class="desc">재활 운동 동작 가이드</div></div>
+  <div class="card"><div class="icon">💄</div><div class="title">뷰티/메이크업</div><div class="desc">튜토리얼 동작 따라하기</div></div>
+</div>
+<h3>실적</h3>
+<div class="track-record">
+  <div class="track-item"><div class="label">골프 POC</div><div class="value">Motion O와 콜라보레이션으로 골프 비거리 향상 훈련 POC 완료</div></div>
+  <div class="track-item"><div class="label">발표 연습 제안</div><div class="value">국회에서 KBS와 콘소시엄으로 발표 연습 서비스 제안 실적</div></div>
+</div>
+<h3>리팩토링 지원</h3>
+<p>서비스 요구사항에 맞춰 단계별로 기능을 확장하고 기술 부채를 해소할 수 있도록 설계되어 있습니다.</p>
+
+<!-- 10. 판매 조건 -->
+<div class="section-number">10</div>
+<h2>판매 조건</h2>
+<table>
+  <thead><tr><th>항목</th><th>내용</th></tr></thead>
+  <tbody>
+  <tr><td>포함</td><td>소스코드 4개 repo (Private GitHub) + 설계 문서 16개</td></tr>
+  <tr><td>제외</td><td>서버 인프라, 도메인, SSL 인증서, 스토어 계정, 콘텐츠(동영상/사진)</td></tr>
+  <tr><td>지원</td><td>— (협의)</td></tr>
+  <tr><td>가격</td><td>— (협의)</td></tr>
+  </tbody>
+</table>
+
+<div class="cta">
+  <h2 style="color:var(--pico-primary);">문의</h2>
+  <p>소스코드 데모, 설계 문서 상세, 가격 협의는 아래로 연락해 주세요.</p>
+  <p style="color:var(--pico-primary); font-size:18px; margin-top:16px;">finance@dlu2.life</p>
+</div>
+
+</main>
+</body>
+</html>
