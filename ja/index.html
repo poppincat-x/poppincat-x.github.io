@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoppinCat X — ソースコード紹介書</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({theme:'default'});</script>
+<style>
+  :root { --pico-primary: #EF7200; --pico-font-family: "Noto Sans KR", sans-serif; }
+  body { max-width: 960px; margin: 0 auto; padding: 24px; font-family: "Noto Sans KR", sans-serif; }
+  h1, h2, h3 { color: #EF7200 !important; }
+  a { color: #EF7200; }
+  a:hover { color: #c45f00; }
+  [data-theme=light] { --pico-primary: #EF7200; --pico-primary-hover: #c45f00; }
+  .section-number { color: var(--pico-primary); font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 0; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; }
+  .card .icon { font-size: 26px; margin-bottom: 6px; }
+  .card .title { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 4px; }
+  .card .desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .highlight { color: var(--pico-primary); font-weight: 600; }
+  .sample-box { background: #f4f4f4; border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 12px 0; font-family: monospace; font-size: 12px; color: #333; overflow-x: auto; white-space: pre; }
+  .track-record { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .track-item { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 16px; flex: 1; min-width: 200px; }
+  .track-item .label { font-size: 11px; color: var(--pico-primary); font-weight: 600; }
+  .track-item .value { font-size: 13px; color: #333; margin-top: 4px; }
+  .cta { text-align: center; margin: 48px 0; padding: 32px; background: #fff8f0; border: 2px solid var(--pico-primary); border-radius: 16px; }
+  .cta h2 { border: none; margin-top: 0; }
+  .mermaid-wrap { background: #fafafa; border-radius: 12px; padding: 16px; margin: 16px 0; border: 1px solid #e0e0e0; }
+  h2 { color: var(--pico-primary); }
+  .lang-switcher { text-align: center; margin-bottom: 24px; font-size: 14px; }
+  .lang-switcher a { text-decoration: none; margin: 0 6px; }
+</style>
+</head>
+<body>
+<main>
+
+<div class="lang-switcher">
+  <a href="../index.html">🇰🇷 한국어</a> |
+  <a href="../en/">🇺🇸 English</a> |
+  <a href="../ja/">🇯🇵 日本語</a>
+</div>
+
+<hgroup style="text-align:center; margin-bottom:48px;">
+  <h1 style="color:var(--pico-primary);">PoppinCat X</h1>
+  <p>ARカメラオーバーレイアプリ — ソースコード + 設計書パッケージ</p>
+</hgroup>
+
+<!-- 1. サービス概要 -->
+<div class="section-number">01</div>
+<h2>サービス概要</h2>
+<p>PoppinCat Xは、スマートフォンのカメラ上に透過背景の動画をオーバーレイし、<span class="highlight">ユーザーが簡単に真似して自分の姿を録画</span>した後、SNSにすぐ共有できるモバイルアプリです。</p>
+<p>KPOPダンスのホットクリップに合わせて踊り、すぐにSNSに投稿できるように開発されました。<span class="highlight">iPad / Android大画面デバイス</span>をスタンドに立てて使用することを基本シナリオとして設計しています。</p>
+<p>4つのコンポーネント（モバイルアプリ、管理者Web、バックエンドAPI、ランディングページ）で構成された完全なサービスソースコードと16の設計書を合わせて提供します。</p>
+
+<div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:24px 0;">
+  <figure style="margin:0; text-align:center; flex:1; min-width:280px;">
+    <img src="../images/usage-photo.png" alt="PoppinCat X 使用風景" style="width:100%; border-radius:12px; border:1px solid #ddd;">
+    <figcaption style="font-size:12px; color:#888; margin-top:6px;">実際の使用風景<br><span style="font-size:10px; color:#aaa;">* バージョンにより一部変更の可能性あり</span></figcaption>
+  </figure>
+  <figure style="margin:0; text-align:center; flex:1; min-width:280px;">
+    <img src="../images/device-stand.png" alt="スタンド付き写真" style="width:100%; border-radius:12px; border:1px solid #ddd;">
+    <figcaption style="font-size:12px; color:#888; margin-top:6px;">iPad / 大画面スタンドシナリオ<br><span style="font-size:10px; color:#aaa;">* バージョンにより一部変更の可能性あり</span></figcaption>
+  </figure>
+</div>
+
+<div class="card-grid">
+  <div class="card"><div class="icon">📱</div><div class="title">モバイルアプリ (iOS + Android)</div><div class="desc">カメラオーバーレイ録画、コンテンツ閲覧、速度調整、共有</div></div>
+  <div class="card"><div class="icon">🖥️</div><div class="title">管理者ダッシュボード</div><div class="desc">コンテンツ登録/管理、ユーザー分析、ディープリンクチケット</div></div>
+  <div class="card"><div class="icon">⚙️</div><div class="title">バックエンドAPI</div><div class="desc">認証、データ管理、ファイルストレージ、メール</div></div>
+  <div class="card"><div class="icon">🌐</div><div class="title">ランディングページ</div><div class="desc">サービス紹介、QR/ディープリンク → アプリリダイレクト</div></div>
+</div>
+
+<!-- 2. 主要機能 -->
+<div class="section-number">02</div>
+<h2>主要機能</h2>
+<h3>カメラオーバーレイ録画</h3>
+<p>カメラビューの背景上に透明背景の動画（ダンス映像）をリアルタイムでオーバーレイ再生しながら録画します。録画完了後、ウォーターマークを自動合成しローカルに保存します。</p>
+<h3>コンテンツ管理（サーバー動的）</h3>
+<p>管理者が登録したカテゴリと動画/写真がアプリメニューにリアルタイムで反映されます。</p>
+<h3>ディープリンク（QR/URL → アプリ）</h3>
+<p>外部からQRコードスキャンまたはURLクリックで、アプリ内の特定コンテンツ画面に直接遷移します。</p>
+<h3>再生速度調整 + 位置ドラッグ</h3>
+<p>オーバーレイ動画の再生速度を1x/2x/3xに調整し、ドラッグで画面内の位置を移動できます。</p>
+<h3>多言語対応（13言語）</h3>
+<p>英語、韓国語、日本語、中国語、スペイン語、フランス語、アラビア語、ポルトガル語、ベトナム語、タイ語、ウルドゥー語、インドネシア語、フィリピン語</p>
+<h3>ソーシャルログイン + 共有</h3>
+<p>Google、Apple、Facebookソーシャルログインおよび録画映像のSNS共有</p>
+
+<h3>コアプロセス</h3>
+<p>設計書には以下の2つのコアプロセスの全体フローが詳細に文書化されています。</p>
+<ul>
+  <li><strong>カメラオーバーレイ録画</strong> — アプリ起動 → コンテンツ選択 → カメラ背景上に透明動画オーバーレイ再生 → 速度調整/位置ドラッグ → 録画 → ウォーターマーク合成 → 保存 → SNS共有までの全体フロー</li>
+  <li><strong>ディープリンク遷移</strong> — 外部QR/URLクリック → Landingサーバー（OGメタタグ + アプリリダイレクト） → OSディープリンクルーティング（iOS Universal Links / Android App Links） → アプリ内特定コンテンツ画面への直接遷移 → 撮影選択時カメラ画面復帰までのクロスコンポーネントフロー</li>
+</ul>
+
+<h3>ユースケース図</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    User(("👤 一般ユーザー")) ~~~ Admin(("🔧 管理者")) ~~~ External(("🌐 外部ユーザー"))
+    User --> UC1["🎵 コンテンツ閲覧/選択"]
+    User --> UC2["📹 カメラオーバーレイ録画"]
+    User --> UC3["📤 保存 → SNS共有"]
+    User --> UC4["👤 プロフィール/ソーシャル連携"]
+    User --> UC5["📚 マイライブラリ"]
+    Admin --> UC6["📝 コンテンツ登録/管理"]
+    Admin --> UC7["👥 ユーザーブロック/削除"]
+    Admin --> UC8["📊 ダッシュボード統計"]
+    Admin --> UC9["🎫 ディープリンクチケット"]
+    External --> UC10["🔗 QR/URL → アプリ遷移"]
+    style User fill:#EF7200,color:#fff
+    style Admin fill:#4CAF50,color:#fff
+    style External fill:#00BCD4,color:#fff
+</div></div>
+
+<!-- 3. メイン画面詳細 -->
+<div class="section-number">03</div>
+<h2>メイン画面詳細</h2>
+<p>アプリのホーム画面はカメラビューがメインハブの役割を果たします。</p>
+
+<figure style="text-align:center; margin:24px 0;">
+  <img src="../images/app-admin-screens.png" alt="アプリカメラメニュー管理画面" style="width:100%; max-width:800px; border-radius:12px; border:1px solid #ddd;">
+  <figcaption style="font-size:12px; color:#888; margin-top:6px;">実際のアプリカメラ画面 · コンテンツメニュー · 管理者ダッシュボードスクリーンショット<br><span style="font-size:10px; color:#aaa;">* バージョンにより一部変更の可能性あり</span></figcaption>
+</figure>
+
+<div style="display:flex; justify-content:center; margin:24px 0;">
+  <div style="width:280px; height:600px; border:3px solid #ccc; border-radius:24px; overflow:hidden; position:relative; background:#000; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#2c3e50,#1a252f,#34495e);display:flex;align-items:center;justify-content:center;">
+      <span style="color:rgba(255,255,255,0.15);font-size:11px;letter-spacing:2px;">CAMERA PREVIEW</span>
+    </div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;height:90%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:30;">
+      <img src="../views/demo_overlay_animated.png" alt="dancer overlay" style="width:100%;height:100%;object-fit:contain;" />
+    </div>
+    <div style="position:absolute;top:24px;left:0;right:0;height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;z-index:50;">
+      <div style="display:flex;gap:4px;">
+        <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">☰</div>
+        <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">🎵</div>
+      </div>
+      <span style="color:#fff;font-size:11px;font-weight:600;">00:00</span>
+      <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">🔄</div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);padding:8px 0 16px;z-index:50;">
+      <div style="display:flex;gap:5px;padding:0 10px;margin-bottom:10px;">
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:#EF7200;font-weight:600;">All</span>
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:rgba(255,255,255,0.15);">Cover Dance</span>
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:rgba(255,255,255,0.15);">K-Pop</span>
+      </div>
+      <div style="display:flex;justify-content:space-evenly;align-items:center;padding:0 16px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(255,255,255,0.6);font-size:9px;">
+          <div style="width:22px;height:22px;border:1.5px solid rgba(255,255,255,0.5);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;">📁</div>
+          <span>Album</span>
+        </div>
+        <div style="width:50px;height:50px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <div style="width:40px;height:40px;background:#EF4444;border-radius:50%;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(255,255,255,0.6);font-size:9px;">
+          <div style="width:22px;height:22px;border:1.5px solid rgba(255,255,255,0.5);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;">1x</div>
+          <span>Speed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p style="text-align:center;color:#999;font-size:11px;margin-bottom:20px;">モックアップ画像 — 実際のアプリデモ動画から抽出した透明オーバーレイアニメーション<br><span style="font-size:10px; color:#aaa;">* バージョンにより一部変更の可能性あり</span></p>
+
+<h3>UI要素詳細</h3>
+<div class="card-grid">
+  <div class="card"><div class="icon">☰</div><div class="title">サイドメニュー</div><div class="desc">マイライブラリ、言語選択（13言語）、設定、サポート、利用規約、アカウント削除</div></div>
+  <div class="card"><div class="icon">🎵</div><div class="title">コンテンツライブラリ</div><div class="desc">サーバー動画/写真リストのボトムシート。選択時カメラオーバーレイ再生</div></div>
+  <div class="card"><div class="icon">🔄</div><div class="title">カメラ切替</div><div class="desc">前面 ↔ 背面カメラ切替</div></div>
+  <div class="card"><div class="icon">🏷️</div><div class="title">カテゴリタブ（動的）</div><div class="desc">サーバーからアクティブカテゴリを読み込み。管理者の登録を即時反映</div></div>
+  <div class="card"><div class="icon">📁</div><div class="title">アルバム</div><div class="desc">録画動画/写真の管理、再生、共有、削除、印刷</div></div>
+  <div class="card"><div class="icon">🔴</div><div class="title">録画ボタン</div><div class="desc">3秒カウントダウン → 録画 → ウォーターマーク合成 → 保存</div></div>
+  <div class="card"><div class="icon">⚡</div><div class="title">速度調整</div><div class="desc">1x → 2x → 3x 循環切替（動画モード）</div></div>
+  <div class="card"><div class="icon">👤</div><div class="title">透明オーバーレイ</div><div class="desc">透明背景動画オーバーレイ。ドラッグ移動。iOS/Androidネイティブレンダリング</div></div>
+</div>
+
+<h3>画面ナビゲーション構造</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    Splash["🎬 スプラッシュ"] -->|開始| Camera
+    Camera["📱 カメラビュー<br/>(メインハブ)"]
+    Camera -->|ボトムバー| Home["🏠 ホーム"]
+    Camera -->|ボトムバー| Profile["👤 プロフィール"]
+    Home --> VideoDetail["🎥 動画詳細"]
+    Home --> PhotoDetail["📷 写真詳細"]
+    VideoDetail -->|撮影| Camera
+    PhotoDetail -->|撮影| Camera
+    Profile --> EditProfile["✏️ プロフィール編集"]
+    Profile --> VideoPlayer["▶️ 録画再生"]
+    Profile --> MyPhotos["🖼️ 写真閲覧"]
+    Camera -->|メニュー| Library["📚 ライブラリ"]
+    Camera -->|メニュー| Language["🌐 言語選択"]
+    Camera -->|メニュー| Settings["⚙️ 設定"]
+    Settings --> Support["💬 サポート"]
+    Settings --> Terms["📄 利用規約"]
+    Camera -->|ボトムシート| VideoSheet["🎵 動画選択"]
+    Camera -->|ボトムシート| PhotoSheet["📸 写真選択"]
+    VideoSheet --> VideoDetail
+    PhotoSheet --> PhotoDetail
+    DeepLink["🔗 ディープリンク"] --> VideoDetail
+    DeepLink --> PhotoDetail
+    style Camera fill:#EF7200,color:#fff
+    style DeepLink fill:#00BCD4,color:#fff
+</div></div>
+<p><small>モバイルアプリ21画面 · 管理者Web 27画面 · ランディング3ページ = 合計51画面</small></p>
+
+<!-- 4. 技術スタック -->
+<div class="section-number">04</div>
+<h2>技術スタック</h2>
+<table>
+  <thead><tr><th>コンポーネント</th><th>技術</th><th>主要ライブラリ</th></tr></thead>
+  <tbody>
+  <tr><td><strong>モバイルアプリ</strong></td><td>Flutter 3, Dart 3</td><td>flutter_bloc, Dio, camera, uni_links, Firebase, in_app_purchase, カスタムネイティブプラグイン</td></tr>
+  <tr><td><strong>管理者Web</strong></td><td>React 17, TypeScript</td><td>Redux Toolkit, Ant Design, Axios, Highcharts, TinyMCE</td></tr>
+  <tr><td><strong>バックエンドAPI</strong></td><td>NestJS 8, TypeScript</td><td>MongoDB (Mongoose), Passport (JWT/OAuth), Azure Blob, Swagger</td></tr>
+  <tr><td><strong>ランディングページ</strong></td><td>Next.js 12, React 18</td><td>Tailwind CSS, Bootstrap, SSRディープリンク</td></tr>
+  </tbody>
+</table>
+<h3>ネイティブプラグイン（コア技術）</h3>
+<p>透明背景動画再生のためのカスタムネイティブプラグインを含みます。Android（PlatformView）とiOS（UiKitView + Tencent QGVAPlayer）の両方に対応しています。</p>
+
+<!-- 5. システムアーキテクチャ -->
+<div class="section-number">05</div>
+<h2>システムアーキテクチャ</h2>
+
+<h3>全体コンポーネント関係図</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    subgraph Client["クライアント"]
+        Mobile["📱 モバイルアプリ<br/>Flutter"]
+        AdminWeb["🖥️ 管理者Web<br/>React"]
+        LandingPage["🌐 ランディングページ<br/>Next.js"]
+    end
+    subgraph Server["サーバー"]
+        Backend["⚙️ バックエンドAPI<br/>NestJS"]
+    end
+    subgraph Infra["ストレージ / 外部サービス"]
+        MongoDB[("🗄️ MongoDB Atlas")]
+        AzureBlob[("☁️ Azure Blob")]
+        Email["📧 AWS SES / Mailjet"]
+        FB["🔥 Firebase"]
+    end
+    Mobile -->|"26 API"| Backend
+    AdminWeb -->|"57 API"| Backend
+    LandingPage -->|"SSR 2"| Backend
+    Backend --> MongoDB
+    Backend --> AzureBlob
+    Backend --> Email
+    Mobile --> FB
+    style Backend fill:#EF7200,color:#fff
+    style Mobile fill:#2196F3,color:#fff
+    style AdminWeb fill:#4CAF50,color:#fff
+    style LandingPage fill:#00BCD4,color:#fff
+</div></div>
+
+<h3>デプロイ構成</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph LR
+    subgraph Devices["ユーザーデバイス"]
+        Phone["📱 iOS / Android"]
+        Desktop["🖥️ ブラウザ"]
+    end
+    subgraph Cloud["クラウド"]
+        DockerBE["🐳 Backend<br/>Docker · Node 18"]
+        DockerADM["🐳 Admin<br/>Docker · Nginx"]
+        AzureSWA["☁️ Landing<br/>Azure Static Web Apps"]
+        Blob["💾 Azure Blob<br/>動画/画像"]
+        Mongo["🗄️ MongoDB Atlas"]
+    end
+    subgraph Store["アプリストア"]
+        AppStore["🍎 App Store"]
+        PlayStore["🤖 Play Store"]
+    end
+    Phone -->|HTTPS| DockerBE
+    Phone --> Blob
+    Desktop --> DockerADM
+    Desktop --> AzureSWA
+    DockerBE --> Mongo
+    DockerBE --> Blob
+    Phone -.->|デプロイ| AppStore
+    Phone -.->|デプロイ| PlayStore
+</div></div>
+<p>Dockerベースのデプロイ、Azure Static Web Apps（ランディング）、iOS/Androidストアデプロイに対応しています。</p>
+
+<!-- 6. 納品物 -->
+<div class="section-number">06</div>
+<h2>納品物</h2>
+<h3>ソースコード（4つのPrivateリポジトリ）</h3>
+<table>
+  <thead><tr><th>リポジトリ</th><th>説明</th></tr></thead>
+  <tbody>
+  <tr><td>poppincat-x-backend</td><td>NestJS バックエンドAPI（68エンドポイント）</td></tr>
+  <tr><td>poppincat-x-admin-panel</td><td>React 管理者ダッシュボード（27画面）</td></tr>
+  <tr><td>poppincat-x-mobile</td><td>Flutter モバイルアプリ（21画面、iOS + Android）</td></tr>
+  <tr><td>poppincat-x-landing</td><td>Next.js ランディングページ（ディープリンク中継）</td></tr>
+  </tbody>
+</table>
+<h3>設計書（16件）</h3>
+<table>
+  <thead><tr><th>分類</th><th>文書</th></tr></thead>
+  <tbody>
+  <tr><td>コード構造分析</td><td>4コンポーネント別の技術スタック、ファイルツリー、モジュール依存関係</td></tr>
+  <tr><td>画面 + ナビゲーション</td><td>モバイル21、管理者27画面、Mermaid Navigation Tree</td></tr>
+  <tr><td>API / DB</td><td>68 APIエンドポイント、9 MongoDBスキーマ + ERD</td></tr>
+  <tr><td>ビジネスロジック</td><td>34クラス ~230メソッド呼び出し関係、ディープリンクE2E、動的メニュー</td></tr>
+  <tr><td>セキュリティ / 品質 / インフラ</td><td>セキュリティ分析、品質分析、デプロイアーキテクチャ</td></tr>
+  <tr><td>アーキテクチャビュー</td><td>4+1アーキテクチャビュー（Use Case、Logical、Process、Development、Physical）</td></tr>
+  </tbody>
+</table>
+
+<!-- 7. 設計書プレビュー -->
+<div class="section-number">07</div>
+<h2>設計書プレビュー（サンプル）</h2>
+
+<figure style="text-align:center; margin:24px 0;">
+  <img src="../images/blueprint.png" alt="設計書例" style="width:100%; max-width:800px; border-radius:12px; border:1px solid #ddd;">
+  <figcaption style="font-size:12px; color:#888; margin-top:6px;">設計書構成例 — コード構造、API、DBスキーマ、アーキテクチャビュー<br><span style="font-size:10px; color:#aaa;">* バージョンにより一部変更の可能性あり</span></figcaption>
+</figure>
+
+<!-- 8. 引き継ぎの容易さ -->
+<div class="section-number">08</div>
+<h2>引き継ぎの容易さ</h2>
+<p>購入後すぐに開発を開始できるよう準備されています。</p>
+<div class="card-grid">
+  <div class="card"><div class="icon">📖</div><div class="title">README（4件）</div><div class="desc">インストール、実行、ビルド、Docker、環境変数ガイド</div></div>
+  <div class="card"><div class="icon">🔧</div><div class="title">.env.example</div><div class="desc">環境変数リストと説明（コピーして値を入力するだけ）</div></div>
+  <div class="card"><div class="icon">🌐</div><div class="title">ドメイン変更ガイド</div><div class="desc">独自ドメイン適用時に修正するファイル一覧</div></div>
+  <div class="card"><div class="icon">📐</div><div class="title">設計書16件</div><div class="desc">コード構造、API、DB、画面、セキュリティ、アーキテクチャ</div></div>
+</div>
+
+<!-- 9. 拡張可能性 -->
+<div class="section-number">09</div>
+<h2>拡張可能性</h2>
+<p>「鏡を見ながら動作を真似する」方式があるすべての分野に応用可能です。</p>
+<div class="card-grid">
+  <div class="card"><div class="icon">💃</div><div class="title">KPOPダンス</div><div class="desc">現行サービス。ホットクリップに合わせて踊りSNSに投稿</div></div>
+  <div class="card"><div class="icon">⛳</div><div class="title">ゴルフ/スポーツフォーム矯正</div><div class="desc">プロの動作オーバーレイで姿勢比較トレーニング</div></div>
+  <div class="card"><div class="icon">🎤</div><div class="title">プレゼン練習</div><div class="desc">ジェスチャー/姿勢矯正、プレゼンテーションリハーサル</div></div>
+  <div class="card"><div class="icon">🏋️</div><div class="title">フィットネス/ヨガ</div><div class="desc">トレーナーの動作オーバーレイで自主トレーニング</div></div>
+  <div class="card"><div class="icon">🏥</div><div class="title">理学療法/リハビリ</div><div class="desc">リハビリ運動の動作ガイド</div></div>
+  <div class="card"><div class="icon">💄</div><div class="title">ビューティー/メイクアップ</div><div class="desc">チュートリアルの動作に合わせて実践</div></div>
+</div>
+<h3>実績</h3>
+<div class="track-record">
+  <div class="track-item"><div class="label">ゴルフPOC</div><div class="value">Motion Oとのコラボレーションでゴルフ飛距離向上トレーニングPOC完了</div></div>
+  <div class="track-item"><div class="label">プレゼン練習提案</div><div class="value">国会にてKBSとのコンソーシアムでプレゼン練習サービスを提案した実績</div></div>
+</div>
+<h3>リファクタリングサポート</h3>
+<p>サービス要件に合わせて段階的に機能を拡張し、技術的負債を解消できるよう設計されています。</p>
+
+<!-- 10. 提供条件 -->
+<div class="section-number">10</div>
+<h2>提供条件</h2>
+<table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+  <tr><td>含まれるもの</td><td>ソースコード4リポジトリ（Private GitHub） + 設計書16件</td></tr>
+  <tr><td>含まれないもの</td><td>サーバーインフラ、ドメイン、SSL証明書、ストアアカウント、コンテンツ（動画/写真）</td></tr>
+  <tr><td>サポート</td><td>— （要相談）</td></tr>
+  <tr><td>費用</td><td>— （要相談）</td></tr>
+  </tbody>
+</table>
+
+<div class="cta">
+  <h2 style="color:var(--pico-primary);">お問い合わせ</h2>
+  <p>ソースコードのデモ、設計書の詳細など、ご質問がございましたら以下までご連絡ください。</p>
+  <p style="color:var(--pico-primary); font-size:18px; margin-top:16px;">finance@dlu2.life</p>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoppinCat X — Source Code Brochure</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({theme:'default'});</script>
+<style>
+  :root { --pico-primary: #EF7200; --pico-font-family: "Noto Sans KR", sans-serif; }
+  body { max-width: 960px; margin: 0 auto; padding: 24px; font-family: "Noto Sans KR", sans-serif; }
+  h1, h2, h3 { color: #EF7200 !important; }
+  a { color: #EF7200; }
+  a:hover { color: #c45f00; }
+  [data-theme=light] { --pico-primary: #EF7200; --pico-primary-hover: #c45f00; }
+  .section-number { color: var(--pico-primary); font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 0; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; }
+  .card .icon { font-size: 26px; margin-bottom: 6px; }
+  .card .title { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 4px; }
+  .card .desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .highlight { color: var(--pico-primary); font-weight: 600; }
+  .sample-box { background: #f4f4f4; border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 12px 0; font-family: monospace; font-size: 12px; color: #333; overflow-x: auto; white-space: pre; }
+  .track-record { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .track-item { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 16px; flex: 1; min-width: 200px; }
+  .track-item .label { font-size: 11px; color: var(--pico-primary); font-weight: 600; }
+  .track-item .value { font-size: 13px; color: #333; margin-top: 4px; }
+  .cta { text-align: center; margin: 48px 0; padding: 32px; background: #fff8f0; border: 2px solid var(--pico-primary); border-radius: 16px; }
+  .cta h2 { border: none; margin-top: 0; }
+  .mermaid-wrap { background: #fafafa; border-radius: 12px; padding: 16px; margin: 16px 0; border: 1px solid #e0e0e0; }
+  h2 { color: var(--pico-primary); }
+  .lang-switcher { text-align: center; margin-bottom: 24px; font-size: 14px; }
+  .lang-switcher a { text-decoration: none; margin: 0 6px; }
+</style>
+</head>
+<body>
+<main>
+
+<div class="lang-switcher">
+  <a href="../index.html">🇰🇷 한국어</a> |
+  <a href="../en/">🇺🇸 English</a> |
+  <a href="../ja/">🇯🇵 日本語</a>
+</div>
+
+<hgroup style="text-align:center; margin-bottom:48px;">
+  <h1 style="color:var(--pico-primary);">PoppinCat X</h1>
+  <p>AR Camera Overlay App — Source Code + Blueprint Package</p>
+</hgroup>
+
+<!-- 1. Service Overview -->
+<div class="section-number">01</div>
+<h2>Service Overview</h2>
+<p>PoppinCat X is a mobile app that overlays transparent-background videos on the smartphone camera, allowing <span class="highlight">users to easily follow along, record themselves</span>, and share directly to social media.</p>
+<p>It was developed to let users dance along with KPOP hot clips and post instantly to social media. The primary scenario is designed for <span class="highlight">iPad / Android large-screen devices</span> placed on a stand.</p>
+<p>It includes the complete source code for 4 components (mobile app, admin web, backend API, landing page) along with 16 design documents.</p>
+
+<div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin:24px 0;">
+  <figure style="margin:0; text-align:center; flex:1; min-width:280px;">
+    <img src="../images/usage-photo.png" alt="PoppinCat X in use" style="width:100%; border-radius:12px; border:1px solid #ddd;">
+    <figcaption style="font-size:12px; color:#888; margin-top:6px;">Actual usage photo<br><span style="font-size:10px; color:#aaa;">* Subject to change depending on version</span></figcaption>
+  </figure>
+  <figure style="margin:0; text-align:center; flex:1; min-width:280px;">
+    <img src="../images/device-stand.png" alt="Device on stand" style="width:100%; border-radius:12px; border:1px solid #ddd;">
+    <figcaption style="font-size:12px; color:#888; margin-top:6px;">iPad / Large screen stand scenario<br><span style="font-size:10px; color:#aaa;">* Subject to change depending on version</span></figcaption>
+  </figure>
+</div>
+
+<div class="card-grid">
+  <div class="card"><div class="icon">📱</div><div class="title">Mobile App (iOS + Android)</div><div class="desc">Camera overlay recording, content browsing, speed control, sharing</div></div>
+  <div class="card"><div class="icon">🖥️</div><div class="title">Admin Dashboard</div><div class="desc">Content registration/management, user analytics, deep link tickets</div></div>
+  <div class="card"><div class="icon">⚙️</div><div class="title">Backend API</div><div class="desc">Authentication, data management, file storage, email</div></div>
+  <div class="card"><div class="icon">🌐</div><div class="title">Landing Page</div><div class="desc">Service introduction, QR/deep link → app redirect</div></div>
+</div>
+
+<!-- 2. Key Features -->
+<div class="section-number">02</div>
+<h2>Key Features</h2>
+<h3>Camera Overlay Recording</h3>
+<p>Plays a transparent-background video (dance clip) overlaid on the camera view in real time while recording. After recording, a watermark is automatically composited and saved locally.</p>
+<h3>Content Management (Server-Driven)</h3>
+<p>Categories and videos/photos registered by the admin are reflected in the app menu in real time.</p>
+<h3>Deep Link (QR/URL → App)</h3>
+<p>Scanning a QR code or clicking a URL from outside the app navigates directly to a specific content screen within the app.</p>
+<h3>Playback Speed Control + Drag Positioning</h3>
+<p>Adjust the overlay video playback speed to 1x/2x/3x and drag to reposition it on screen.</p>
+<h3>Multi-Language Support (13 Languages)</h3>
+<p>English, Korean, Japanese, Chinese, Spanish, French, Arabic, Portuguese, Vietnamese, Thai, Urdu, Indonesian, Filipino</p>
+<h3>Social Login + Sharing</h3>
+<p>Google, Apple, Facebook social login and recorded video sharing to social media</p>
+
+<h3>Core Processes</h3>
+<p>The design documents detail the complete flow of the following 2 core processes.</p>
+<ul>
+  <li><strong>Camera Overlay Recording</strong> — Full flow from app launch → content selection → transparent video overlay on camera background → speed control/drag positioning → recording → watermark compositing → save → SNS sharing</li>
+  <li><strong>Deep Link Entry</strong> — External QR/URL click → Landing server (OG meta tags + app redirect) → OS deep link routing (iOS Universal Links / Android App Links) → direct entry to specific content screen in app → return to camera screen when shooting is selected — cross-component flow</li>
+</ul>
+
+<h3>Use Case Diagram</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    User(("👤 General User")) ~~~ Admin(("🔧 Admin")) ~~~ External(("🌐 External User"))
+    User --> UC1["🎵 Browse/Select Content"]
+    User --> UC2["📹 Camera Overlay Recording"]
+    User --> UC3["📤 Save → SNS Share"]
+    User --> UC4["👤 Profile/Social Integration"]
+    User --> UC5["📚 My Library"]
+    Admin --> UC6["📝 Register/Manage Content"]
+    Admin --> UC7["👥 Block/Delete Users"]
+    Admin --> UC8["📊 Dashboard Statistics"]
+    Admin --> UC9["🎫 Deep Link Tickets"]
+    External --> UC10["🔗 QR/URL → App Entry"]
+    style User fill:#EF7200,color:#fff
+    style Admin fill:#4CAF50,color:#fff
+    style External fill:#00BCD4,color:#fff
+</div></div>
+
+<!-- 3. Main Screen Details -->
+<div class="section-number">03</div>
+<h2>Main Screen Details</h2>
+<p>The app's home screen uses the camera view as the main hub.</p>
+
+<figure style="text-align:center; margin:24px 0;">
+  <img src="../images/app-admin-screens.png" alt="App camera menu admin screens" style="width:100%; max-width:800px; border-radius:12px; border:1px solid #ddd;">
+  <figcaption style="font-size:12px; color:#888; margin-top:6px;">Actual app camera screen · Content menu · Admin dashboard screenshots<br><span style="font-size:10px; color:#aaa;">* Subject to change depending on version</span></figcaption>
+</figure>
+
+<div style="display:flex; justify-content:center; margin:24px 0;">
+  <div style="width:280px; height:600px; border:3px solid #ccc; border-radius:24px; overflow:hidden; position:relative; background:#000; box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,#2c3e50,#1a252f,#34495e);display:flex;align-items:center;justify-content:center;">
+      <span style="color:rgba(255,255,255,0.15);font-size:11px;letter-spacing:2px;">CAMERA PREVIEW</span>
+    </div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;height:90%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:30;">
+      <img src="../views/demo_overlay_animated.png" alt="dancer overlay" style="width:100%;height:100%;object-fit:contain;" />
+    </div>
+    <div style="position:absolute;top:24px;left:0;right:0;height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;z-index:50;">
+      <div style="display:flex;gap:4px;">
+        <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">☰</div>
+        <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">🎵</div>
+      </div>
+      <span style="color:#fff;font-size:11px;font-weight:600;">00:00</span>
+      <div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;border-radius:50%;background:rgba(255,255,255,0.1);">🔄</div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);padding:8px 0 16px;z-index:50;">
+      <div style="display:flex;gap:5px;padding:0 10px;margin-bottom:10px;">
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:#EF7200;font-weight:600;">All</span>
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:rgba(255,255,255,0.15);">Cover Dance</span>
+        <span style="padding:4px 10px;border-radius:14px;font-size:10px;color:#fff;background:rgba(255,255,255,0.15);">K-Pop</span>
+      </div>
+      <div style="display:flex;justify-content:space-evenly;align-items:center;padding:0 16px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(255,255,255,0.6);font-size:9px;">
+          <div style="width:22px;height:22px;border:1.5px solid rgba(255,255,255,0.5);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;">📁</div>
+          <span>Album</span>
+        </div>
+        <div style="width:50px;height:50px;border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <div style="width:40px;height:40px;background:#EF4444;border-radius:50%;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(255,255,255,0.6);font-size:9px;">
+          <div style="width:22px;height:22px;border:1.5px solid rgba(255,255,255,0.5);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;">1x</div>
+          <span>Speed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p style="text-align:center;color:#999;font-size:11px;margin-bottom:20px;">Mockup image — Transparent overlay animation extracted from actual app demo video<br><span style="font-size:10px; color:#aaa;">* Subject to change depending on version</span></p>
+
+<h3>UI Element Details</h3>
+<div class="card-grid">
+  <div class="card"><div class="icon">☰</div><div class="title">Side Menu</div><div class="desc">My library, language selection (13), settings, support, terms of service, account deletion</div></div>
+  <div class="card"><div class="icon">🎵</div><div class="title">Content Library</div><div class="desc">Server video/photo list in bottom sheet. Plays camera overlay on selection</div></div>
+  <div class="card"><div class="icon">🔄</div><div class="title">Camera Switch</div><div class="desc">Front ↔ rear camera toggle</div></div>
+  <div class="card"><div class="icon">🏷️</div><div class="title">Category Tabs (Dynamic)</div><div class="desc">Loads active categories from server. Reflects admin changes instantly</div></div>
+  <div class="card"><div class="icon">📁</div><div class="title">Album</div><div class="desc">Manage, play, share, delete, and print recorded videos/photos</div></div>
+  <div class="card"><div class="icon">🔴</div><div class="title">Record Button</div><div class="desc">3-second countdown → record → watermark compositing → save</div></div>
+  <div class="card"><div class="icon">⚡</div><div class="title">Speed Control</div><div class="desc">Cycle through 1x → 2x → 3x (video mode)</div></div>
+  <div class="card"><div class="icon">👤</div><div class="title">Transparent Overlay</div><div class="desc">Transparent-background video overlay. Drag to move. Native rendering on iOS/Android</div></div>
+</div>
+
+<h3>Screen Navigation Structure</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    Splash["🎬 Splash"] -->|Start| Camera
+    Camera["📱 Camera View<br/>(Main Hub)"]
+    Camera -->|Bottom Bar| Home["🏠 Home"]
+    Camera -->|Bottom Bar| Profile["👤 Profile"]
+    Home --> VideoDetail["🎥 Video Detail"]
+    Home --> PhotoDetail["📷 Photo Detail"]
+    VideoDetail -->|Shoot| Camera
+    PhotoDetail -->|Shoot| Camera
+    Profile --> EditProfile["✏️ Edit Profile"]
+    Profile --> VideoPlayer["▶️ Playback"]
+    Profile --> MyPhotos["🖼️ View Photos"]
+    Camera -->|Menu| Library["📚 Library"]
+    Camera -->|Menu| Language["🌐 Language"]
+    Camera -->|Menu| Settings["⚙️ Settings"]
+    Settings --> Support["💬 Support"]
+    Settings --> Terms["📄 Terms of Service"]
+    Camera -->|Bottom Sheet| VideoSheet["🎵 Select Video"]
+    Camera -->|Bottom Sheet| PhotoSheet["📸 Select Photo"]
+    VideoSheet --> VideoDetail
+    PhotoSheet --> PhotoDetail
+    DeepLink["🔗 Deep Link"] --> VideoDetail
+    DeepLink --> PhotoDetail
+    style Camera fill:#EF7200,color:#fff
+    style DeepLink fill:#00BCD4,color:#fff
+</div></div>
+<p><small>Mobile app: 21 screens · Admin web: 27 screens · Landing: 3 pages = 51 screens total</small></p>
+
+<!-- 4. Tech Stack -->
+<div class="section-number">04</div>
+<h2>Tech Stack</h2>
+<table>
+  <thead><tr><th>Component</th><th>Technology</th><th>Key Libraries</th></tr></thead>
+  <tbody>
+  <tr><td><strong>Mobile App</strong></td><td>Flutter 3, Dart 3</td><td>flutter_bloc, Dio, camera, uni_links, Firebase, in_app_purchase, custom native plugins</td></tr>
+  <tr><td><strong>Admin Web</strong></td><td>React 17, TypeScript</td><td>Redux Toolkit, Ant Design, Axios, Highcharts, TinyMCE</td></tr>
+  <tr><td><strong>Backend API</strong></td><td>NestJS 8, TypeScript</td><td>MongoDB (Mongoose), Passport (JWT/OAuth), Azure Blob, Swagger</td></tr>
+  <tr><td><strong>Landing Page</strong></td><td>Next.js 12, React 18</td><td>Tailwind CSS, Bootstrap, SSR deep links</td></tr>
+  </tbody>
+</table>
+<h3>Native Plugins (Core Technology)</h3>
+<p>Includes custom native plugins for transparent-background video playback. Supports both Android (PlatformView) and iOS (UiKitView + Tencent QGVAPlayer).</p>
+
+<!-- 5. System Architecture -->
+<div class="section-number">05</div>
+<h2>System Architecture</h2>
+
+<h3>Overall Component Diagram</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph TD
+    subgraph Client["Client"]
+        Mobile["📱 Mobile App<br/>Flutter"]
+        AdminWeb["🖥️ Admin Web<br/>React"]
+        LandingPage["🌐 Landing Page<br/>Next.js"]
+    end
+    subgraph Server["Server"]
+        Backend["⚙️ Backend API<br/>NestJS"]
+    end
+    subgraph Infra["Storage / External Services"]
+        MongoDB[("🗄️ MongoDB Atlas")]
+        AzureBlob[("☁️ Azure Blob")]
+        Email["📧 AWS SES / Mailjet"]
+        FB["🔥 Firebase"]
+    end
+    Mobile -->|"26 APIs"| Backend
+    AdminWeb -->|"57 APIs"| Backend
+    LandingPage -->|"SSR 2"| Backend
+    Backend --> MongoDB
+    Backend --> AzureBlob
+    Backend --> Email
+    Mobile --> FB
+    style Backend fill:#EF7200,color:#fff
+    style Mobile fill:#2196F3,color:#fff
+    style AdminWeb fill:#4CAF50,color:#fff
+    style LandingPage fill:#00BCD4,color:#fff
+</div></div>
+
+<h3>Deployment Architecture</h3>
+<div class="mermaid-wrap"><div class="mermaid">
+graph LR
+    subgraph Devices["User Devices"]
+        Phone["📱 iOS / Android"]
+        Desktop["🖥️ Browser"]
+    end
+    subgraph Cloud["Cloud"]
+        DockerBE["🐳 Backend<br/>Docker · Node 18"]
+        DockerADM["🐳 Admin<br/>Docker · Nginx"]
+        AzureSWA["☁️ Landing<br/>Azure Static Web Apps"]
+        Blob["💾 Azure Blob<br/>Videos/Images"]
+        Mongo["🗄️ MongoDB Atlas"]
+    end
+    subgraph Store["App Stores"]
+        AppStore["🍎 App Store"]
+        PlayStore["🤖 Play Store"]
+    end
+    Phone -->|HTTPS| DockerBE
+    Phone --> Blob
+    Desktop --> DockerADM
+    Desktop --> AzureSWA
+    DockerBE --> Mongo
+    DockerBE --> Blob
+    Phone -.->|Deploy| AppStore
+    Phone -.->|Deploy| PlayStore
+</div></div>
+<p>Supports Docker-based deployment, Azure Static Web Apps (landing), and iOS/Android store deployment.</p>
+
+<!-- 6. Deliverables -->
+<div class="section-number">06</div>
+<h2>Deliverables</h2>
+<h3>Source Code (4 Private Repositories)</h3>
+<table>
+  <thead><tr><th>Repository</th><th>Description</th></tr></thead>
+  <tbody>
+  <tr><td>poppincat-x-backend</td><td>NestJS Backend API (68 endpoints)</td></tr>
+  <tr><td>poppincat-x-admin-panel</td><td>React Admin Dashboard (27 screens)</td></tr>
+  <tr><td>poppincat-x-mobile</td><td>Flutter Mobile App (21 screens, iOS + Android)</td></tr>
+  <tr><td>poppincat-x-landing</td><td>Next.js Landing Page (deep link relay)</td></tr>
+  </tbody>
+</table>
+<h3>Design Documents (16)</h3>
+<table>
+  <thead><tr><th>Category</th><th>Documents</th></tr></thead>
+  <tbody>
+  <tr><td>Code Structure Analysis</td><td>Tech stack, file tree, module dependencies for each of 4 components</td></tr>
+  <tr><td>Screens + Navigation</td><td>Mobile 21, Admin 27 screens, Mermaid Navigation Tree</td></tr>
+  <tr><td>API / DB</td><td>68 API endpoints, 9 MongoDB schemas + ERD</td></tr>
+  <tr><td>Business Logic</td><td>34 classes ~230 method call relationships, deep link E2E, dynamic menus</td></tr>
+  <tr><td>Security / Quality / Infra</td><td>Security analysis, quality analysis, deployment architecture</td></tr>
+  <tr><td>Architecture Views</td><td>4+1 Architecture Views (Use Case, Logical, Process, Development, Physical)</td></tr>
+  </tbody>
+</table>
+
+<!-- 7. Blueprint Preview -->
+<div class="section-number">07</div>
+<h2>Blueprint Preview (Sample)</h2>
+
+<figure style="text-align:center; margin:24px 0;">
+  <img src="../images/blueprint.png" alt="Blueprint example" style="width:100%; max-width:800px; border-radius:12px; border:1px solid #ddd;">
+  <figcaption style="font-size:12px; color:#888; margin-top:6px;">Design document example — Code structure, API, DB schema, architecture views<br><span style="font-size:10px; color:#aaa;">* Subject to change depending on version</span></figcaption>
+</figure>
+
+<!-- 8. Easy Handover -->
+<div class="section-number">08</div>
+<h2>Easy Handover</h2>
+<p>Everything is ready for you to start development immediately after purchase.</p>
+<div class="card-grid">
+  <div class="card"><div class="icon">📖</div><div class="title">README (4)</div><div class="desc">Installation, run, build, Docker, environment variable guides</div></div>
+  <div class="card"><div class="icon">🔧</div><div class="title">.env.example</div><div class="desc">Environment variable list with descriptions (copy and fill in values)</div></div>
+  <div class="card"><div class="icon">🌐</div><div class="title">Domain Change Guide</div><div class="desc">List of files to modify when applying your own domain</div></div>
+  <div class="card"><div class="icon">📐</div><div class="title">16 Design Documents</div><div class="desc">Code structure, API, DB, screens, security, architecture</div></div>
+</div>
+
+<!-- 9. Scalability -->
+<div class="section-number">09</div>
+<h2>Scalability</h2>
+<p>Applicable to any field where users "follow along with movements while looking at a mirror."</p>
+<div class="card-grid">
+  <div class="card"><div class="icon">💃</div><div class="title">KPOP Dance</div><div class="desc">Current service. Dance along with hot clips and post to SNS</div></div>
+  <div class="card"><div class="icon">⛳</div><div class="title">Golf/Sports Form Correction</div><div class="desc">Compare posture with pro movements via overlay training</div></div>
+  <div class="card"><div class="icon">🎤</div><div class="title">Presentation Practice</div><div class="desc">Gesture/posture correction, presentation rehearsal</div></div>
+  <div class="card"><div class="icon">🏋️</div><div class="title">Fitness/Yoga</div><div class="desc">Self-guided exercise with trainer movement overlay</div></div>
+  <div class="card"><div class="icon">🏥</div><div class="title">Physical Therapy/Rehab</div><div class="desc">Rehabilitation exercise movement guide</div></div>
+  <div class="card"><div class="icon">💄</div><div class="title">Beauty/Makeup</div><div class="desc">Follow along with tutorial movements</div></div>
+</div>
+<h3>Track Record</h3>
+<div class="track-record">
+  <div class="track-item"><div class="label">Golf POC</div><div class="value">Completed golf driving distance improvement training POC in collaboration with Motion O</div></div>
+  <div class="track-item"><div class="label">Presentation Practice Proposal</div><div class="value">Proposed a presentation practice service in consortium with KBS at the National Assembly</div></div>
+</div>
+<h3>Refactoring Support</h3>
+<p>Designed to allow step-by-step feature expansion and technical debt resolution tailored to your service requirements.</p>
+
+<!-- 10. Terms of Delivery -->
+<div class="section-number">10</div>
+<h2>Terms of Delivery</h2>
+<table>
+  <thead><tr><th>Item</th><th>Details</th></tr></thead>
+  <tbody>
+  <tr><td>Included</td><td>Source code for 4 repos (Private GitHub) + 16 design documents</td></tr>
+  <tr><td>Excluded</td><td>Server infrastructure, domain, SSL certificate, store accounts, content (videos/photos)</td></tr>
+  <tr><td>Support</td><td>— (To be discussed)</td></tr>
+  <tr><td>Pricing</td><td>— (To be discussed)</td></tr>
+  </tbody>
+</table>
+
+<div class="cta">
+  <h2 style="color:var(--pico-primary);">Contact Us</h2>
+  <p>For source code demos, detailed design documents, or any inquiries, please reach out below.</p>
+  <p style="color:var(--pico-primary); font-size:18px; margin-top:16px;">finance@dlu2.life</p>
+</div>
+
+</main>
+</body>
+</html>
